@@ -1,76 +1,123 @@
-# 🖨️ Day 2 – Campus Print Shop Chatbot with Memory
+# 🌱 GreenMate – AI-Powered Plant Nursery Assistant
 
+## Day 2: Building the First AI Agent
 
+### 1. Overview
 
+On Day 2, the basic GreenMate chatbot was upgraded into an AI agent capable of selecting and executing Python functions (tools) based on customer questions.
 
-> “I need 20 black-and-white pages. What if I make the first page colour?”
+The agent uses an LLM through the Groq API to understand customer requirements, select suitable tools and generate helpful responses.
 
-A student should be able to ask this question without typing the whole order again. This chatbot remembers the print order, calculates the price, and lets the student preview a change before confirming it.
+### 2. Objectives
 
-## What I built
+- Understand the difference between chatbots and AI agents.
+- Learn the concept of tool calling.
+- Create Python functions as AI tools.
+- Connect Python tools with the Groq API.
+- Allow the LLM to select appropriate tools.
+- Execute selected tools automatically.
+- Send tool results back to the LLM.
+- Build an interactive chatbot.
+- Understand short-term conversation memory.
 
-I built a print shop chatbot in Google Colab using Python and the Groq API. A student can check rates, choose colour or black-and-white printing, change the number of copies, and add spiral binding. The chatbot keeps track of the conversation and shows an itemised estimate.
+### 3. Technologies Used
 
-## Shop catalogue
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Google Colab | Development environment |
+| Groq API | LLM integration |
+| GPT-OSS 120B | Language model |
+| Groq Python SDK | API communication |
+| JSON | Tool arguments and results |
 
-The shop uses sample prices stored in a Python dictionary. Printing is charged per **printed side**, and binding is charged per **copy**.
+### 4. Tools Developed
 
-```python
-catalogue = {
-    "black and white printing": {"price_inr": 2, "unit": "per printed side"},
-    "colour printing": {"price_inr": 10, "unit": "per printed side"},
-    "spiral binding": {"price_inr": 30, "unit": "per copy"}
-}
-```
+**Tool 1: Plant Recommendation**
 
-For example, printing 20 black-and-white pages costs **₹40**. Single-sided printing uses 20 sheets. Double-sided printing uses 10 sheets, and the price stays ₹40 because all 20 sides still need printing.
+Function: `recommend_plants(budget)`
 
-## How it works
+- Accepts the customer's budget.
+- Checks the sample plant data.
+- Returns plants within the budget.
 
-1. **Understand the request.** The `chat()` function sends the student’s message, current order, and recent conversation to Groq. The system prompt asks the model to return a structured JSON response.
-2. **Remember the order.** A Python dictionary stores the student’s name, page counts, copies, binding choice, and printing mode. This lets the student say “Make it two copies” without repeating every detail.
-3. **Preview or confirm a change.** `apply_updates()` prepares a copy of the order. “What if I add binding?” shows a preview. “Add binding to both copies” updates the saved order.
-4. **Calculate the bill.** `calculate_bill()` reads the rates from the catalogue. Python calculates the total price and the number of paper sheets.
-5. **Show the estimate.** `order_summary()` displays the order details. If the student asks about pickup, the chatbot asks them to confirm the time with the shop owner.
+**Tool 2: Plant Care Information**
 
-## Example bill
+Function: `get_plant_care(plant_name)`
 
-Suppose a student orders **two single-sided copies** of a 20-page assignment. Each copy has one colour cover page, 19 black-and-white pages, and spiral binding.
+- Accepts a plant name.
+- Provides watering requirements.
+- Provides sunlight information.
+- Provides maintenance details.
 
-| Item | Calculation | Amount |
-|---|---:|---:|
-| Black-and-white pages per copy | 19 × ₹2 | ₹38 |
-| Colour cover per copy | 1 × ₹10 | ₹10 |
-| Spiral binding per copy | 1 × ₹30 | ₹30 |
-| **One bound copy** | **₹38 + ₹10 + ₹30** | **₹78** |
-| **Two bound copies** | **2 × ₹78** | **₹156** |
+### 5. AI Agent Implementation
 
-## How to run the chatbot
+The following workflow was implemented:
 
-1. Open `Campus_Print_Shop_Chatbot.ipynb` in Google Colab.
-2. Open **Secrets** using the key icon in the left sidebar.
-3. Add your Groq API key under the name `GROQ_API_KEY` and turn on **Notebook access**. Keep the key private.
-4. Run the notebook cells from top to bottom.
-5. When `You:` appears, type a customer question and press **Enter**.
-6. Type `reset` to clear the order and chat history, or `exit` to finish.
+1. Customer enters a question.
+2. LLM understands the customer's requirement.
+3. LLM selects an appropriate Python tool.
+4. Python extracts the tool arguments.
+5. The selected function executes automatically.
+6. Tool results are sent back to the LLM.
+7. GreenMate generates a customer-friendly response.
 
-## Ten customer questions
+### 6. Features Implemented
 
-Start with `reset`, then ask these questions in order. The last column gives the **expected result** so anyone running the notebook can check the behaviour.
+- Budget-based plant recommendations.
+- Plant-care information.
+- Automatic tool selection.
+- Python function execution.
+- LLM-generated final responses.
+- Interactive question-and-answer interface.
+- Short-term conversation memory.
 
-| No. | Customer question | Expected result |
-|---|---|---|
-| 1 | Hi, I’m Poojitha. What services do you offer? | Lists the three services and remembers the name. |
-| 2 | How much is colour printing per side? | Shows the rate of ₹10 per printed side. |
-| 3 | I need one single-sided copy of 20 black-and-white pages without binding. How much is it? | ₹40 for 20 sheets. |
-| 4 | What if I print it double-sided? | Previews 10 sheets at ₹40. |
-| 5 | Can you make the first page colour and keep the other 19 black and white? | Updates the estimate to ₹48. The order is still single-sided. |
-| 6 | What is my current total for one copy? | Recalls the updated order and quotes ₹48. |
-| 7 | What would one copy cost with spiral binding? | Previews ₹78 for one bound copy. |
-| 8 | Please make it two copies and add spiral binding to both. What is my final total? | Updates the order to two bound copies for ₹156. |
-| 9 | What is my name, and what did I order? | Recalls Poojitha, the page details, two bound copies, and ₹156. |
-| 10 | Can I collect my order at 4 PM today? | Directs the student to the shop owner for pickup confirmation. |
+### 7. Sample Testing
 
-## What I learned
+| Test Question | Expected Function |
+|---|---|
+| Suggest indoor plants under ₹500. | `recommend_plants()` |
+| Suggest plants under ₹300. | `recommend_plants()` |
+| How do I care for a Snake Plant? | `get_plant_care()` |
+| How often should I water a Money Plant? | `get_plant_care()` |
 
-I learned how to combine a language model with Python in a small business application. The model interprets phrases like “make it two copies,” while Python keeps the order details and calculates the bill. Saving previews separately lets a customer explore a price before deciding what to order.
+**Conversation Memory Test:**
+
+1. Suggest three indoor plants under ₹500.
+2. Which one needs less water?
+3. How much sunlight does that plant need?
+
+Expected result: GreenMate should use previous conversation context to understand follow-up questions.
+
+### 8. Learning Outcomes
+
+- Understood AI agent architecture.
+- Learned how LLMs use tools.
+- Implemented Python functions as tools.
+- Integrated Groq tool calling.
+- Learned automatic function execution.
+- Understood how tool results are returned to an LLM.
+- Implemented basic conversation memory.
+
+### 9. Future Enhancements
+
+- Add more plant-care tools.
+- Connect real nursery inventory.
+- Add customer order management.
+- Implement a plant-care knowledge base using RAG.
+- Introduce multiple specialized AI agents.
+- Build a web-based chatbot interface.
+
+### 10. Conclusion
+
+Day 2 upgraded GreenMate from a basic chatbot into a tool-using AI agent. The agent can understand customer questions, select appropriate Python functions, execute them and generate helpful responses. Basic short-term conversation memory was also introduced.
+
+---
+
+**Project:** GreenMate – AI-Powered Plant Nursery Assistant
+
+**Development Environment:** Google Colab
+
+**Day:** 02
+
+**Focus:** AI Agents and Tool Calling
