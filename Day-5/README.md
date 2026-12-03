@@ -1,52 +1,54 @@
-# 🖨️ Day 5 – Campus Print Shop Agent with Memory and RAG
+# Day 5 – GreenMate Customer Order Management
 
+## Objective
+To develop a customer order management system that allows customers to select plants, enter quantities, calculate prices, and save orders in Google Sheets.
 
+## Technologies Used
+- Python
+- Google Colab
+- Google Sheets
+- Pandas
+- Gspread
 
-## What does the agent do?
+## Features Implemented
+1. Customer order creation.
+2. Plant availability and stock validation.
+3. Automatic total price calculation.
+4. Unique order ID generation.
+5. Saving orders in Google Sheets.
+6. Viewing all customer orders.
+7. Updating order status.
+8. Interactive order chatbot.
 
-A student can ask, “How many sheets do I need for 21 double-sided pages?”
-The agent searches the shop’s facts and finds the answer: **11 sheets per copy**.
+## Working Process
+1. Customer enters their name.
+2. Customer selects a plant.
+3. Customer enters the required quantity.
+4. GreenMate checks plant availability.
+5. The total price is calculated.
+6. The order is saved in Google Sheets with Pending status.
+7. The nursery can view and update the order status.
 
-This is an example of **Retrieval-Augmented Generation (RAG)**. The agent
-looks up information relevant to the question and uses it to answer.
-It also remembers what a customer said earlier in the same conversation.
+## Example
+- Plant: Money Plant
+- Quantity: 2
+- Unit Price: ₹150
+- Total Amount: ₹300
+- Order Status: Pending
 
-## How I built it
+## Learning Outcomes
+- Learned how to create Python functions for order management.
+- Connected Python with Google Sheets.
+- Implemented stock validation.
+- Used Pandas to manage order data.
+- Implemented order status updates.
 
-| Part | Implementation |
-|---|---|
-| Business knowledge | I loaded 18 facts from `campus_print_shop_facts.txt` into ChromaDB. Each fact is stored separately so it can be retrieved on its own. |
-| Search tool | `search_print_shop_facts` returns the three facts most relevant to a question. It covers prices, binding, paper usage, order details, and pickup policies. |
-| Agent tools | I added the search tool alongside the Day 4 tools for checking prices and service availability. |
-| Conversation memory | I used `InMemorySaver` and a separate `thread_id` for each customer. The agent can reuse earlier messages in that thread while the notebook session is running. |
+## Future Enhancements
+- Automatic stock deduction after order confirmation.
+- Customer order tracking.
+- Delivery management.
+- Payment integration.
+- AI-powered customer support.
 
-## Checking customer memory
-
-I used two conversations, `customer_1` and `customer_2`. In the first, I
-introduced myself as Poojitha and then asked, “What is my name?” In the
-second, I asked the same question without introducing myself. The expected
-behaviour is that only the first conversation recalls my name.
-
-## What happens when a fact is missing?
-
-**Question:** What time does Campus Print Shop close on Sundays?
-
-**Observed result: PASS.** The agent said the closing time was missing
-from the shop’s published facts and suggested checking with the owner.
-It did not invent a time.
-
-## Final test results
-
-The eight checks cover three service prices, double-sided paper usage,
-binding charges for two copies, the unknown Sunday closing time, and
-memory for two separate customers.
-
-**Actual Day 5 pass rate:** [copy your result here]  
-**Faculty target:** 80% or higher.
-
-## Running the project
-
-1. Open the Day 5 notebook in Google Colab and enable `GROQ_API_KEY` in Colab Secrets.
-2. Upload `campus_print_shop_facts.txt` to the Colab Files panel.
-3. Run the setup and tool definitions, load the facts into ChromaDB, and create the agent.
-4. Run the search, memory, and final test cells to see the replies and pass rate.
+## Conclusion
+GreenMate now supports basic customer order management by connecting Python with Google Sheets. It helps nursery staff record, view, and manage customer orders efficiently.
